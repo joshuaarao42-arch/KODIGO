@@ -64,7 +64,7 @@ def _build_contact(f: dict) -> str:
     if _s(f, "address"):
         lines.append(f"ADR;TYPE=WORK:;;{_v(_s(f, 'address'))};;;;")
     lines.append("END:VCARD")
-    return "\n".join(lines)
+    return "\r\n".join(lines) + "\r\n"  # Line endings required by the vCard standard.
 
 
 # Wi-Fi
